@@ -1,0 +1,255 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Nguyễn Văn Admin",
+      "username": "admin",
+      "password": "123",
+      "role": "admin"
+    },
+    {
+      "id": "u2",
+      "name": "Trần Thị Khách A",
+      "username": "user1",
+      "password": "123",
+      "role": "user"
+    },
+    {
+      "id": "u3",
+      "name": "Lê Văn Người Mua",
+      "username": "user2",
+      "password": "123",
+      "role": "user"
+    },
+    {
+      "id": "u1755515209792",
+      "role": "user",
+      "name": "Huỳnh Vĩnh Xuyên",
+      "username": "xuyenhv3005",
+      "password": "30051999"
+    },
+    {
+      "id": "u1755520214724",
+      "role": "user",
+      "name": "abc",
+      "username": "abc123",
+      "password": "123"
+    },
+    {
+      "id": "u1755522524994",
+      "role": "user",
+      "username": "kyduyen2305",
+      "password": "123",
+      "name": "Lê Thị Kỳ Duyên"
+    }
+  ],
+  "products": [
+    {
+      "id": "p2",
+      "name": "Điện thoại iPhone 15 ProMax",
+      "description": "Điện thoại flagship của Apple, chip A17 Bionic",
+      "price": 35000000,
+      "stock": 14,
+      "createdBy": "u1",
+      "createdAt": "2024-07-02T10:30:00.000Z"
+    },
+    {
+      "id": "p3",
+      "name": "Chuột Logitech MX Master 3S",
+      "description": "Chuột không dây cao cấp, pin trâu, hỗ trợ đa thiết bị",
+      "price": 2500000,
+      "stock": 16,
+      "createdBy": "u1",
+      "createdAt": "2024-07-03T14:00:00.000Z"
+    },
+    {
+      "id": "p4",
+      "name": "Bàn phím cơ Keychron K2",
+      "description": "Bàn phím cơ gọn nhẹ, switch Gateron Brown, kết nối Bluetooth",
+      "price": 2200000,
+      "stock": 12,
+      "createdBy": "u1",
+      "createdAt": "2024-07-04T09:15:00.000Z"
+    },
+    {
+      "id": "p1755520892960",
+      "createdAt": "2025-08-18T12:41:32.960Z",
+      "name": "Iphone 14 Promax",
+      "description": "Iphone 14 Promax 128GB Màu Tím",
+      "price": 18990000,
+      "stock": 5,
+      "createdBy": "u1"
+    },
+    {
+      "id": "p1755522866893",
+      "name": "Iphone 16 Promax",
+      "description": "Iphone 16 Promax 256GB màu vàng sa mạc",
+      "price": 25990000,
+      "stock": 12,
+      "createdBy": "u1",
+      "createdAt": "2025-08-18T13:14:26.893Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "o1",
+      "userId": "u2",
+      "items": [
+        {
+          "productId": "p1",
+          "quantity": 1
+        },
+        {
+          "productId": "p3",
+          "quantity": 2
+        }
+      ],
+      "status": "delivered",
+      "createdAt": "2024-07-05T16:00:00.000Z"
+    },
+    {
+      "id": "o2",
+      "userId": "u3",
+      "items": [
+        {
+          "productId": "p2",
+          "quantity": 1
+        }
+      ],
+      "status": "delivered",
+      "createdAt": "2024-07-06T09:30:00.000Z"
+    },
+    {
+      "id": "o3",
+      "userId": "u2",
+      "items": [
+        {
+          "productId": "p4",
+          "quantity": 1
+        }
+      ],
+      "status": "delivered",
+      "createdAt": "2024-07-07T11:45:00.000Z"
+    },
+    {
+      "id": "o4",
+      "userId": "u3",
+      "items": [
+        {
+          "productId": "p3",
+          "quantity": 3
+        }
+      ],
+      "status": "delivered",
+      "createdAt": "2024-07-08T15:20:00.000Z"
+    },
+    {
+      "id": "o1755515317451",
+      "status": "pending",
+      "createdAt": "2025-08-18T11:08:37.451Z",
+      "userId": "u1755515209792",
+      "items": [
+        {
+          "productId": "p4",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "o1755515340178",
+      "status": "delivered",
+      "createdAt": "2025-08-18T11:09:00.178Z",
+      "userId": "u1755515209792",
+      "items": [
+        {
+          "productId": "p4",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "o1755515491483",
+      "status": "pending",
+      "createdAt": "2025-08-18T11:11:31.483Z",
+      "userId": "u1",
+      "items": [
+        {
+          "productId": "p2",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "o1755519532148",
+      "status": "delivered",
+      "createdAt": "2025-08-18T12:18:52.148Z",
+      "userId": "u2",
+      "items": [
+        {
+          "productId": "p4",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "o1755520233450",
+      "status": "pending",
+      "createdAt": "2025-08-18T12:30:33.450Z",
+      "userId": "u1755520214724",
+      "items": [
+        {
+          "productId": "p4",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "o1755520247476",
+      "status": "pending",
+      "createdAt": "2025-08-18T12:30:47.476Z",
+      "userId": "u1755520214724",
+      "items": [
+        {
+          "productId": "p2",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "o1755690423882",
+      "status": "delivered",
+      "createdAt": "2025-08-20T11:47:03.882Z",
+      "userId": "u2",
+      "items": [
+        {
+          "productId": "p4",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "id": "o1755690487911",
+      "status": "pending",
+      "createdAt": "2025-08-20T11:48:07.911Z",
+      "userId": "u2",
+      "items": [
+        {
+          "productId": "p4",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "o1755694377163",
+      "status": "pending",
+      "createdAt": "2025-08-20T12:52:57.163Z",
+      "userId": "u2",
+      "items": [
+        {
+          "productId": "p2",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

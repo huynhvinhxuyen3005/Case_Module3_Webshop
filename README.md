@@ -1,70 +1,121 @@
-# Getting Started with Create React App
+# ShopX - Ứng dụng Web Quản lý Bán hàng
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Mô tả
+Ứng dụng web quản lý bán hàng với 2 loại tài khoản:
+- **Admin**: Quản lý sản phẩm, quản lý đơn hàng, xem tất cả đơn hàng của mọi người
+- **User**: Mua hàng, xem đơn hàng của mình, chỉnh sửa thông tin cá nhân
 
-## Available Scripts
+## Chức năng chính
 
-In the project directory, you can run:
+### Trang chủ
+- Hiển thị danh sách sản phẩm (ai cũng xem được)
+- Mỗi sản phẩm gồm: tên, mô tả, giá, số lượng tồn
+- Nếu đã đăng nhập với role admin thì sẽ thấy nút Sửa / Xóa trên sản phẩm
+- Tìm kiếm sản phẩm theo tên
 
-### `npm start`
+### Đăng ký / Đăng nhập
+- Đăng ký tạo tài khoản mới (mặc định role là user)
+- Đăng nhập thành công lưu vào localStorage
+- Chuyển về trang chủ sau khi đăng nhập
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Quản lý sản phẩm (Admin)
+- Thêm sản phẩm mới (mặc định createdBy là ID của admin đang đăng nhập)
+- Sửa / Xóa sản phẩm
+- Xem danh sách tất cả sản phẩm
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Mua hàng (User)
+- Vào trang chi tiết sản phẩm, chọn số lượng và ấn Mua
+- Tạo đơn hàng mới trong orders
+- Kiểm tra tồn kho trước khi mua
 
-### `npm test`
+### Quản lý đơn hàng
+- **User**: Xem danh sách đơn hàng của mình, trạng thái (pending, delivered, cancelled)
+- **Admin**: Xem tất cả đơn hàng, có thể đổi trạng thái
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Quản lý thông tin cá nhân
+- Sửa tên, mật khẩu của tài khoản đang đăng nhập
 
-### `npm run build`
+## Cài đặt và chạy
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Yêu cầu hệ thống
+- Node.js (version 14 trở lên)
+- npm hoặc yarn
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Cài đặt dependencies
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Chạy ứng dụng
+1. Khởi động JSON Server (API):
+```bash
+npm run api
+```
 
-### `npm run eject`
+2. Trong terminal khác, khởi động React app:
+```bash
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Mở trình duyệt và truy cập: `http://localhost:3000`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Tài khoản mẫu
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Admin
+- Username: `admin`
+- Password: `123`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### User
+- Username: `user1`
+- Password: `123`
 
-## Learn More
+## Cấu trúc dự án
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+src/
+├── admin/           # Components cho Admin
+│   ├── Dashboard/   # Dashboard admin
+│   ├── Layout/      # Layout admin
+│   ├── Order/       # Quản lý đơn hàng
+│   └── Product/     # Quản lý sản phẩm
+├── components/      # Components chung
+│   ├── Auth/        # Đăng nhập/Đăng ký
+│   ├── General/     # Header, Footer, Main
+│   ├── Home/        # Trang chủ, chi tiết sản phẩm
+│   ├── Order/       # Đơn hàng của user
+│   └── User/        # Thông tin cá nhân
+├── context/         # Context API
+├── guards/          # Route guards
+├── pages/           # Trang lỗi
+├── routes/          # Định tuyến
+├── services/        # API services
+└── utils/           # Utilities
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Công nghệ sử dụng
 
-### Code Splitting
+- **Frontend**: React 18, Ant Design
+- **Routing**: React Router DOM
+- **State Management**: React Context API
+- **HTTP Client**: Axios
+- **Mock API**: JSON Server
+- **Date/Time**: Day.js
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Tính năng bảo mật
 
-### Analyzing the Bundle Size
+- Route guards cho các trang yêu cầu đăng nhập
+- Phân quyền theo role (admin/user)
+- Validation dữ liệu đầu vào
+- Error handling cho các API calls
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Trạng thái đơn hàng
 
-### Making a Progressive Web App
+- **pending**: Chờ xử lý
+- **delivered**: Đã giao
+- **cancelled**: Đã hủy
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Lưu ý
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Ứng dụng sử dụng JSON Server làm mock API, dữ liệu sẽ được reset khi restart server
+- Để deploy production, cần thay thế JSON Server bằng backend thực tế
+- Tất cả mật khẩu được lưu dưới dạng plain text (chỉ dành cho demo)
